@@ -1,0 +1,496 @@
+/* =========================================
+   GLASHUSET – SAMLINGEN
+========================================= */
+
+
+/* =========================================
+   1. MAIN & CONTAINER
+========================================= */
+
+.glashuset-main {
+    background-color: var(--color-page-background, #5373A4);
+    color: #FFFFFF;
+
+    padding: 55px 0 100px;
+}
+
+.glashuset-container {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+    padding: 0 24px;
+
+    box-sizing: border-box;
+}
+
+.glashuset-main p {
+    font-family: "Avenir Light", Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    margin: 0 0 22px;
+}
+
+
+/* =========================================
+   2. HERO TITLE
+========================================= */
+
+.glashuset-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 4.5vw, 52px);
+    font-weight: 700;
+
+    line-height: 1.3;
+    letter-spacing: 1.5px;
+
+    color: #F1DBA4;
+
+    margin: 0 0 28px;
+}
+
+
+/* =========================================
+   3. IMAGE TEXT MASK & WHITE OVERLAY
+========================================= */
+
+@supports (background-clip: text) or
+          (-webkit-background-clip: text) {
+
+    .glashuset-title {
+
+        background-image:
+
+            linear-gradient(
+                rgba(255, 255, 255, 0.30),
+                rgba(255, 255, 255, 0.30)
+            ),
+
+            url("../assets/images/glashuset-hero.png");
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        -webkit-background-clip: text;
+        background-clip: text;
+
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+
+        filter: drop-shadow(
+            2px 3px 4px rgba(0, 0, 0, 0.25)
+        );
+    }
+
+}
+
+
+/* =========================================
+   4. HERO SUBTITLE
+========================================= */
+
+.glashuset-subtitle {
+    margin-bottom: 45px;
+}
+
+.glashuset-main .glashuset-subtitle p {
+    font-family: "Avenir Light", Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    font-style: italic;
+
+    line-height: 1.5;
+
+    text-shadow:
+        1px 2px 4px rgba(0, 0, 0, 0.25);
+
+    margin: 0;
+}
+
+
+/* =========================================
+   5. HERO LAYOUT
+========================================= */
+
+.glashuset-hero-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, 0.8fr);
+
+    align-items: center;
+
+    gap: 40px;
+}
+
+
+/* Hero Image */
+
+.glashuset-hero-image {
+    width: 100%;
+}
+
+.glashuset-hero-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    box-sizing: border-box;
+
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+
+    box-shadow:
+        0 5px 16px rgba(0, 0, 0, 0.35);
+}
+
+
+/* Introduction — Right Column */
+
+.glashuset-introduction {
+    min-width: 0;
+}
+
+.glashuset-introduction p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Introduction — Full Width */
+
+.glashuset-introduction-bottom {
+    margin-top: 35px;
+}
+
+.glashuset-introduction-bottom p {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   6. SECTION HEADINGS
+========================================= */
+
+.glashuset-main h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    font-weight: 400;
+    font-style: italic;
+
+    line-height: 1.3;
+    letter-spacing: 1.5px;
+
+    color: #FFFFFF;
+
+    text-shadow:
+        2px 3px 5px rgba(0, 0, 0, 0.35);
+
+    margin: 0 0 22px;
+}
+
+
+/* =========================================
+   7. DESIGN CHALLENGE & CONCEPT
+========================================= */
+
+.glashuset-challenge {
+    margin-top: 65px;
+}
+
+.glashuset-main .glashuset-design-question {
+    font-size: 20px;
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   8. PROTOTYPE & DEMONSTRATION PANEL
+========================================= */
+
+.glashuset-prototype-panel {
+    width: 100%;
+    max-width: 880px;
+
+    margin: 45px auto 0;
+    padding: 38px 40px 42px;
+
+    box-sizing: border-box;
+
+    background-color: transparent;
+
+    border: 1px solid #00D646;
+    border-radius: 45px;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.glashuset-prototype-panel h2 {
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   9. RESPONSIVE YOUTUBE VIDEO
+========================================= */
+
+.glashuset-video-wrapper {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    background-color: #000000;
+
+    overflow: hidden;
+}
+
+.glashuset-video-wrapper iframe {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+}
+
+
+/* =========================================
+   10. FIGMA PROTOTYPE BUTTON
+========================================= */
+
+.glashuset-main .glashuset-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-width: 190px;
+
+    background-color: #E7EDFA;
+    color: #354F76;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    text-decoration: none;
+
+    margin-top: 30px;
+    padding: 12px 25px;
+
+    border-radius: 50px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.3);
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.glashuset-button span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+
+/* Button Hover */
+
+.glashuset-main .glashuset-button:hover {
+    background-color: #303E54;
+    color: #FFFFFF;
+}
+
+
+/* Keyboard Accessibility */
+
+.glashuset-button:focus-visible {
+    outline: 3px solid #00D646;
+    outline-offset: 5px;
+}
+
+
+/* =========================================
+   11. OUTCOME & DEMONSTRATION
+========================================= */
+
+.glashuset-outcome {
+    margin-top: 65px;
+}
+
+.glashuset-outcome p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   12. RESPONSIVE — TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .glashuset-main {
+        padding: 45px 0 80px;
+    }
+
+    .glashuset-container {
+        max-width: 900px;
+        padding: 0 30px;
+    }
+
+    .glashuset-title {
+        font-size: 42px;
+    }
+
+    .glashuset-main .glashuset-subtitle p {
+        font-size: 19px;
+    }
+
+    .glashuset-main p {
+        font-size: 16px;
+    }
+
+    .glashuset-hero-layout {
+        gap: 30px;
+    }
+
+    .glashuset-main h2 {
+        font-size: 30px;
+    }
+
+    .glashuset-main .glashuset-design-question {
+        font-size: 18px;
+    }
+
+    .glashuset-prototype-panel {
+        padding: 30px;
+        border-radius: 35px;
+    }
+
+    .glashuset-challenge,
+    .glashuset-outcome {
+        margin-top: 50px;
+    }
+
+}
+
+
+/* =========================================
+   13. RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .glashuset-main {
+        padding: 35px 0 60px;
+    }
+
+    .glashuset-container {
+        padding: 0 20px;
+    }
+
+    .glashuset-title {
+        font-size: clamp(28px, 7vw, 38px);
+
+        letter-spacing: 0.5px;
+
+        margin-bottom: 20px;
+    }
+
+    .glashuset-subtitle {
+        margin-bottom: 30px;
+    }
+
+    .glashuset-main .glashuset-subtitle p {
+        font-size: 17px;
+        line-height: 1.5;
+    }
+
+    .glashuset-hero-layout {
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+    }
+
+    .glashuset-main p {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .glashuset-introduction-bottom {
+        margin-top: 22px;
+    }
+
+    .glashuset-main h2 {
+        font-size: 26px;
+
+        letter-spacing: 0.5px;
+    }
+
+    .glashuset-main .glashuset-design-question {
+        font-size: 18px;
+    }
+
+    .glashuset-challenge,
+    .glashuset-outcome {
+        margin-top: 40px;
+    }
+
+    .glashuset-prototype-panel {
+        margin-top: 30px;
+
+        padding: 24px 18px;
+
+        border-radius: 24px;
+    }
+
+    .glashuset-prototype-panel h2 {
+        font-size: 24px;
+
+        margin-bottom: 22px;
+    }
+
+    .glashuset-main .glashuset-button {
+        font-size: 16px;
+
+        min-width: 170px;
+
+        margin-top: 22px;
+        padding: 11px 20px;
+    }
+
+}
+
+
+/* =========================================
+   14. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .glashuset-main .glashuset-button {
+        transition: none;
+    }
+
+}

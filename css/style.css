@@ -1,0 +1,920 @@
+
+/* ========================================
+   01. GLOBAL DESIGN SYSTEM
+   Portfolio 2.0
+======================================== */
+
+:root {
+
+    /* Color Palette */
+
+    --color-primary: #303E54;
+    --color-card: #30384D;
+    --color-accent: #00D646;
+    --color-hero: #FFC32D;
+    --color-white: #FFFFFF;
+    --color-text: #FFFFFF;
+
+    /* Typography */
+
+    --font-primary: Arial, Helvetica, sans-serif;
+
+    --font-size-base: 16px;
+    --font-size-nav: 14px;
+
+    /* Layout */
+
+    --container-width: 1200px;
+    --container-padding: 24px;
+
+    /* Animation */
+
+    --transition-speed: 0.3s;
+    --hover-scale: 1.12;
+
+}
+
+
+/* ========================================
+   02. RESET & BASE STYLES
+======================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+
+    color: var(--color-text);
+    background-color: var(--color-primary);
+
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* ========================================
+   03. ACCESSIBILITY
+======================================== */
+
+a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+ 
+
+/* ========================================
+   04. HEADER & NAVIGATION
+======================================== */
+
+.site-header {
+    width: 100%;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.header-container {
+    max-width: var(--container-width);
+    min-height: 100px;
+
+    margin: 0 auto;
+    padding: 15px var(--container-padding);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+/* Brand Logo */
+
+.brand-logo {
+    display: block;
+    flex-shrink: 0;
+}
+
+.brand-logo img {
+    width: 80px;
+    height: auto;
+}
+
+
+/* Main Navigation */
+
+.main-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.main-nav a {
+    font-size: var(--font-size-nav);
+    font-weight: 500;
+    letter-spacing: 1px;
+
+    color: var(--color-white);
+    white-space: nowrap;
+}
+
+
+/* Active Page */
+
+.main-nav a.active {
+    color: var(--color-accent);
+}
+
+
+/* ========================================
+   HEADER RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+
+    .main-nav ul {
+        gap: 18px;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .brand-logo img {
+        width: 65px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .header-container {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 18px;
+    }
+
+}
+
+
+/* ========================================
+   05. PROJECTS DROPDOWN MENU
+======================================== */
+
+.has-dropdown {
+    position: relative;
+}
+
+.main-nav .dropdown-menu {
+    display: none;
+    position: absolute;
+
+    top: 100%;
+    left: 0;
+
+    min-width: 280px;
+    padding: 10px 0;
+
+    background-color: var(--color-primary);
+
+    z-index: 1000;
+}
+
+.has-dropdown:hover > .dropdown-menu,
+.has-dropdown:focus-within > .dropdown-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 15px;
+
+    font-size: 13px;
+    letter-spacing: 0;
+    white-space: normal;
+}
+
+.dropdown-menu a:hover {
+    color: var(--color-accent);
+}
+
+@media (max-width: 600px) {
+    .main-nav .dropdown-menu {
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 0;
+        width: 260px;
+        max-width: 90vw;
+    }
+}
+
+
+/* ========================================
+   06. HERO SECTION
+======================================== */
+
+.hero {
+    position: relative;
+
+    width: 100%;
+    min-height: calc(100vh - 100px);
+
+    background-color: var(--color-hero);
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
+/* Background Video */
+
+.hero-video {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: -1;
+}
+
+
+/* Hero Content Layout */
+
+.hero-container {
+    position: relative;
+
+    max-width: var(--container-width);
+    min-height: calc(100vh - 100px);
+
+    margin: 0 auto;
+    padding: 80px var(--container-padding) 50px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Introduction */
+
+.hero-intro {
+    color: var(--color-primary);
+
+    max-width: 600px;
+}
+
+
+/* Main Headline */
+
+.hero-intro h1 {
+    font-size: clamp(28px, 3.2vw, 48px);
+    font-weight: 700;
+
+    line-height: 1.2;
+    letter-spacing: 2px;
+
+    margin-bottom: 30px;
+}
+
+
+/* Designer Information */
+
+.designer-info {
+    font-size: 22px;
+    letter-spacing: 2px;
+
+    line-height: 1.6;
+
+    margin-bottom: 30px;
+}
+
+
+/* Hero Logo */
+
+.hero-logo {
+    width: 110px;
+    height: auto;
+}
+
+
+/* ========================================
+   HERO RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+
+    .hero-container {
+        padding-top: 60px;
+    }
+
+    .designer-info {
+        font-size: 18px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .hero-container {
+        padding: 40px 20px;
+    }
+
+    .hero-video {
+        object-position: 70% center;
+    }
+
+    .hero-intro h1 {
+        font-size: 28px;
+        letter-spacing: 1px;
+    }
+
+    .designer-info {
+        font-size: 16px;
+    }
+
+    .hero-logo {
+        width: 80px;
+    }
+
+}
+
+
+/* ========================================
+   07. NAVIGATION CARDS
+======================================== */
+
+.navigation-cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 35px;
+
+    margin-top: auto;
+    padding-top: 100px;
+}
+
+
+/* Individual Card */
+
+.nav-card {
+    width: 140px;
+    height: 126px;
+
+    background-color: var(--color-card);
+
+    border-radius: 3px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 18px;
+
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+
+    transition: transform var(--transition-speed) ease;
+}
+
+
+/* Card Icon */
+
+.nav-card img {
+    width: 48px;
+    height: 48px;
+
+    object-fit: contain;
+}
+
+
+/* Card Label */
+
+.card-label {
+    width: 90px;
+
+    padding: 3px 0;
+
+    border: 1px solid var(--color-accent);
+
+    color: var(--color-white);
+
+    font-size: 11px;
+    text-align: center;
+}
+
+
+/* Hover Animation */
+
+@media (hover: hover) {
+    .nav-card:hover {
+        transform: scale(var(--hover-scale));
+    }
+}
+
+.nav-card:focus-visible {
+    transform: scale(var(--hover-scale));
+}
+
+
+/* ========================================
+   NAVIGATION CARDS RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .navigation-cards {
+        gap: 12px;
+        padding-top: 60px;
+        flex-wrap: wrap;
+    }
+
+    .nav-card {
+        width: 100px;
+        height: 110px;
+    }
+
+    .nav-card img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .card-label {
+        width: 80px;
+        font-size: 10px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nav-card {
+        transition: none;
+    }
+
+    .nav-card:hover,
+    .nav-card:focus-visible {
+        transform: none;
+    }
+
+}
+
+/* ========================================
+   08. HERO TYPOGRAPHY & LOGO REFINEMENT
+======================================== */
+
+/* Hero Headline */
+
+.hero-intro h1 {
+    font-family: "Lulo Clean", Arial, sans-serif;
+    font-size: clamp(26px, 2.5vw, 36px);
+    font-weight: 700;
+
+    color: var(--color-primary);
+
+    letter-spacing: 3px;
+    line-height: 1.6;
+
+    text-shadow: 2px 3px 4px rgba(0, 0, 0, 0.35);
+}
+
+
+/* Designer Name & Title */
+
+.designer-info {
+    font-size: 25px;
+    font-weight: 400;
+    letter-spacing: 3px;
+
+    text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Hero Logo */
+
+.hero-logo {
+    width: 200px;
+}
+
+
+/* Responsive Adjustment */
+
+@media (max-width: 600px) {
+
+    .hero-intro h1 {
+        font-size: 24px;
+        letter-spacing: 1px;
+    }
+
+    .designer-info {
+        font-size: 18px;
+        letter-spacing: 2px;
+    }
+
+    .hero-logo {
+        width: 100px;
+    }
+
+}
+
+
+/* ========================================
+   09. FOOTER
+======================================== */
+
+.site-footer {
+    width: 100%;
+
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.footer-container {
+    max-width: var(--container-width);
+
+    margin: 0 auto;
+    padding: 50px var(--container-padding) 25px;
+}
+
+
+/* Footer Main Layout */
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 40px;
+    padding-bottom: 35px;
+}
+
+
+/* Footer Branding */
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.footer-identity {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.footer-identity img {
+    width: 80px;
+    height: auto;
+}
+
+.footer-identity p {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.footer-brand > p {
+    font-size: 14px;
+}
+
+
+/* Footer Navigation */
+
+.footer-nav {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.footer-nav a {
+    font-size: 14px;
+    color: var(--color-white);
+}
+
+
+/* Footer Bottom */
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+
+    font-size: 13px;
+}
+
+
+/* Footer Links */
+
+.footer-links {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+}
+
+
+/* Back to Top */
+
+.back-to-top {
+    font-size: 26px;
+    color: var(--color-accent);
+}
+
+
+/* ========================================
+   FOOTER RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .footer-container {
+        padding: 35px 20px 20px;
+    }
+
+    .footer-main {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .footer-identity img {
+        width: 65px;
+    }
+
+    .footer-identity p {
+        font-size: 17px;
+    }
+
+    .footer-bottom {
+        flex-wrap: wrap;
+    }
+
+}
+
+/* ========================================
+   10. FOOTER REFINEMENT
+======================================== */
+
+/* Anton Font */
+
+@font-face {
+    font-family: "Anton";
+    src: url("../assets/fonts/Anton-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+
+/* Footer Logo */
+
+.footer-identity img {
+    width: 150px;
+}
+
+
+/* Designer Name */
+
+.footer-identity p {
+    font-family: "Anton", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+}
+
+
+/* Footer Description */
+
+.footer-brand > p {
+    font-family: "Avenir Light", "Avenir", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+
+/* Footer Navigation Position */
+
+.footer-nav {
+    margin-top: 35px;
+}
+
+
+/* Back to Top Arrow */
+
+.back-to-top {
+    font-size: 40px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+
+/* Responsive Adjustment */
+
+@media (max-width: 600px) {
+
+    .footer-identity img {
+        width: 100px;
+    }
+
+    .footer-identity p {
+        font-size: 20px;
+    }
+
+    .footer-brand > p {
+        font-size: 14px;
+    }
+
+    .footer-nav {
+        margin-top: 0;
+    }
+
+    .back-to-top {
+        font-size: 34px;
+    }
+
+}
+
+/* ========================================
+   11. FOOTER VISUAL REFINEMENT
+======================================== */
+
+/* Logo & Designer Name */
+
+.footer-identity {
+    gap: 0;
+}
+
+.footer-identity p {
+    font-family: "Anton", sans-serif;
+    font-size: 28px;
+    font-weight: 400;
+    letter-spacing: 3px;
+
+    text-shadow: 0 0 3px rgba(255, 255, 255, 0.4);
+}
+
+
+/* Footer Description */
+
+.footer-brand > p {
+    font-size: 20px;
+    font-weight: 300;
+    color: #B8C5D6;
+    line-height: 1.5;
+}
+
+
+/* Footer Navigation */
+
+.footer-main {
+    align-items: flex-end;
+}
+
+.footer-nav {
+    margin-top: 0;
+    gap: 5px;
+    text-align: right;
+}
+
+.footer-nav a {
+    font-size: 18px;
+    color: #B8C5D6;
+    text-decoration: underline;
+}
+
+
+/* Responsive Adjustment */
+
+@media (max-width: 600px) {
+
+    .footer-main {
+        align-items: flex-start;
+    }
+
+    .footer-identity p {
+        font-size: 20px;
+        letter-spacing: 1.5px;
+    }
+
+    .footer-brand > p {
+        font-size: 16px;
+    }
+
+    .footer-nav {
+        text-align: left;
+    }
+
+}
+
+/* ========================================
+   12. FOOTER CONTACT ICONS
+======================================== */
+
+.footer-links {
+    flex-wrap: wrap;
+}
+
+.contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #B8C5D6;
+    font-size: 15px;
+
+    transition: color 0.3s ease;
+}
+
+.contact-link svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.contact-link:hover,
+.contact-link:focus-visible {
+    color: var(--color-accent);
+}
+
+
+/* Responsive Adjustment */
+
+@media (max-width: 600px) {
+
+    .footer-links {
+        gap: 15px;
+    }
+
+    .contact-link {
+        font-size: 13px;
+        gap: 6px;
+    }
+
+    .contact-link svg {
+        width: 18px;
+        height: 18px;
+    }
+
+}

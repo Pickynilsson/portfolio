@@ -1,0 +1,560 @@
+/* =========================================
+   ÅBERGS TRYCKERI AB
+========================================= */
+
+
+/* =========================================
+   1. MAIN & CONTAINER
+========================================= */
+
+.abergstryckeri-main {
+    --abergs-dark-green: #075332;
+    --abergs-light-green: #5C9E4D;
+    --abergs-accent-green: #00D646;
+    --abergs-card-border: #B6D66E;
+
+    background-color: var(--color-page-background, #5373A4);
+    color: #FFFFFF;
+
+    padding: 45px 0 90px;
+}
+
+.abergstryckeri-container {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+    padding: 0 24px;
+
+    box-sizing: border-box;
+}
+
+.abergstryckeri-main p {
+    font-family: "Avenir Light", Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    margin: 0 0 22px;
+}
+
+
+/* =========================================
+   2. HERO TITLE BLOCK
+========================================= */
+
+.abergstryckeri-title-block {
+    background-color: var(--abergs-dark-green);
+
+    text-align: center;
+
+    border: 1px solid #FFFFFF;
+    border-radius: 20px;
+
+    padding: 30px 25px;
+
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Eyebrow */
+
+.abergstryckeri-main .abergstryckeri-eyebrow {
+    font-size: 18px;
+    font-weight: 400;
+
+    margin: 0 0 18px;
+}
+
+
+/* Main Title */
+
+.abergstryckeri-title-block h1 {
+    font-family: "Avenir Light", Arial, sans-serif;
+    font-size: clamp(30px, 4.5vw, 44px);
+    font-weight: 600;
+
+    line-height: 1.3;
+
+    color: #FFFFFF;
+
+    margin: 0 0 24px;
+}
+
+
+/* Subtitle */
+
+.abergstryckeri-main .abergstryckeri-subtitle {
+    font-size: 20px;
+    font-weight: 600;
+
+    color: var(--abergs-accent-green);
+
+    margin: 0;
+}
+
+
+/* =========================================
+   3. PROJECT INTRODUCTION
+========================================= */
+
+.abergstryckeri-introduction {
+    text-align: center;
+
+    margin: 28px auto 38px;
+}
+
+.abergstryckeri-introduction p {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   4. HERO IMAGE & DESCRIPTION
+========================================= */
+
+.abergstryckeri-hero-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.05fr)
+        minmax(0, 0.95fr);
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+
+/* Hero Image */
+
+.abergstryckeri-hero-image {
+    width: 100%;
+}
+
+.abergstryckeri-hero-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    box-sizing: border-box;
+
+    border: 1px solid #FFFFFF;
+    border-radius: 28px;
+
+    box-shadow:
+        0 8px 12px rgba(0, 0, 0, 0.35);
+}
+
+
+/* Description */
+
+.abergstryckeri-description {
+    min-width: 0;
+}
+
+.abergstryckeri-description p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   5. SECTION HEADINGS
+========================================= */
+
+.abergstryckeri-main h2 {
+    font-family: "Avenir Light", Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+
+    line-height: 1.3;
+
+    color: #FFFFFF;
+
+    margin: 0 0 12px;
+}
+
+
+/* =========================================
+   6. EXPLORE THE DESIGNS — MAIN BLOCK
+========================================= */
+
+.abergstryckeri-showcase {
+    background-color: var(--abergs-dark-green);
+
+    border: 1px solid #FFFFFF;
+    border-radius: 22px;
+
+    padding: 30px 22px 50px;
+    margin-top: 65px;
+
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.25);
+}
+
+.abergstryckeri-showcase-intro p {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   7. PROTOTYPE CARD GRID
+========================================= */
+
+.abergstryckeri-card-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 350px));
+
+    justify-content: space-around;
+    align-items: stretch;
+
+    gap: 55px;
+
+    padding: 0 20px;
+    margin-top: 55px;
+}
+
+
+/* =========================================
+   8. PROTOTYPE CARDS
+========================================= */
+
+.abergstryckeri-design-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+
+    background-color: var(--abergs-light-green);
+
+    border: 1px solid var(--abergs-card-border);
+    border-radius: 20px;
+
+    text-align: center;
+
+    padding: 12px 15px 28px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 10px 28px rgba(182, 214, 110, 0.35);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+
+/* =========================================
+   9. CARD HOVER ANIMATION
+========================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .abergstryckeri-design-card:hover {
+        transform: scale(1.08);
+
+        box-shadow:
+            0 14px 35px rgba(182, 214, 110, 0.55);
+
+        z-index: 2;
+    }
+
+}
+
+
+/* =========================================
+   10. CARD IMAGES
+========================================= */
+
+.abergstryckeri-card-image {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 220px;
+
+    margin-bottom: 20px;
+}
+
+.abergstryckeri-card-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* =========================================
+   11. CARD CONTENT
+========================================= */
+
+.abergstryckeri-card-content {
+    width: 100%;
+}
+
+.abergstryckeri-card-content h3 {
+    font-family: "Avenir Light", Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+
+    line-height: 1.3;
+
+    color: #FFFFFF;
+
+    margin: 0 0 8px;
+}
+
+.abergstryckeri-card-content p {
+    font-size: 16px;
+    line-height: 1.5;
+
+    margin: 0 0 25px;
+}
+
+
+/* =========================================
+   12. PROTOTYPE BUTTONS
+========================================= */
+
+.abergstryckeri-main .abergstryckeri-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    max-width: 100%;
+
+    background-color: var(--abergs-dark-green);
+    color: #FFFFFF;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    text-decoration: none;
+
+    padding: 7px 18px;
+
+    margin-top: auto;
+
+    border-radius: 50px;
+
+    box-sizing: border-box;
+
+    box-shadow:
+        0 0 18px rgba(255, 255, 255, 0.6);
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.abergstryckeri-button span {
+    font-size: 17px;
+    line-height: 1;
+}
+
+
+/* Button Hover — Colour Change */
+
+.abergstryckeri-main .abergstryckeri-button:hover {
+    background-color: #DCEEB8;
+    color: #075332;
+
+    box-shadow:
+        0 0 22px rgba(255, 255, 255, 0.8);
+}
+
+
+/* Keyboard Accessibility */
+
+.abergstryckeri-button:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 5px;
+}
+
+
+/* =========================================
+   13. OUTCOME & REFLECTION
+========================================= */
+
+.abergstryckeri-outcome {
+    margin-top: 55px;
+}
+
+.abergstryckeri-outcome h2 {
+    margin-bottom: 18px;
+}
+
+.abergstryckeri-outcome p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   14. RESPONSIVE — TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .abergstryckeri-main {
+        padding: 40px 0 75px;
+    }
+
+    .abergstryckeri-container {
+        max-width: 900px;
+        padding: 0 30px;
+    }
+
+    .abergstryckeri-main p {
+        font-size: 16px;
+    }
+
+    .abergstryckeri-hero-layout {
+        gap: 25px;
+    }
+
+    .abergstryckeri-card-grid {
+        gap: 35px;
+        padding: 0 12px;
+    }
+
+    .abergstryckeri-card-image {
+        height: 190px;
+    }
+
+    .abergstryckeri-card-content h3 {
+        font-size: 18px;
+    }
+
+    .abergstryckeri-main h2 {
+        font-size: 26px;
+    }
+
+}
+
+
+/* =========================================
+   15. RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .abergstryckeri-main {
+        padding: 30px 0 60px;
+    }
+
+    .abergstryckeri-container {
+        padding: 0 20px;
+    }
+
+    .abergstryckeri-title-block {
+        padding: 25px 15px;
+        border-radius: 16px;
+    }
+
+    .abergstryckeri-main .abergstryckeri-eyebrow {
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .abergstryckeri-title-block h1 {
+        font-size: clamp(28px, 7vw, 36px);
+        margin-bottom: 18px;
+    }
+
+    .abergstryckeri-main .abergstryckeri-subtitle {
+        font-size: 17px;
+    }
+
+    .abergstryckeri-introduction {
+        margin: 25px 0 30px;
+    }
+
+    .abergstryckeri-hero-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .abergstryckeri-hero-image img {
+        border-radius: 20px;
+    }
+
+    .abergstryckeri-main h2 {
+        font-size: 24px;
+    }
+
+    .abergstryckeri-showcase {
+        padding: 25px 18px 35px;
+        margin-top: 40px;
+        border-radius: 18px;
+    }
+
+    .abergstryckeri-card-grid {
+        grid-template-columns: minmax(0, 350px);
+
+        justify-content: center;
+
+        gap: 35px;
+
+        padding: 0;
+        margin-top: 30px;
+    }
+
+    .abergstryckeri-design-card {
+        padding: 15px 15px 25px;
+    }
+
+    .abergstryckeri-design-card:hover {
+        transform: none;
+    }
+
+    .abergstryckeri-card-image {
+        height: 200px;
+    }
+
+    .abergstryckeri-main .abergstryckeri-button {
+        font-size: 14px;
+        padding: 9px 16px;
+    }
+
+    .abergstryckeri-outcome {
+        margin-top: 40px;
+    }
+
+}
+
+
+/* =========================================
+   16. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .abergstryckeri-design-card,
+    .abergstryckeri-main .abergstryckeri-button {
+        transition: none;
+    }
+
+    .abergstryckeri-design-card:hover {
+        transform: none;
+    }
+
+}

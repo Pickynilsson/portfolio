@@ -1,0 +1,252 @@
+
+/* ========================================
+   PROJECT CARD — DESIGN SYSTEM
+========================================= */
+
+:root {
+
+    --project-card-width: 340px;
+    --project-card-height: 270px;
+
+    --project-image-width: 80%;
+    --project-image-ratio: 5 / 4;
+
+    --project-card-background: #F3E9DF;
+    --project-card-text: #59483F;
+
+    --project-card-overlap: 36px;
+    --project-card-radius: 6px;
+
+    --project-card-hover-scale: 1.05;
+
+}
+
+
+/* ========================================
+   PROJECT CARD — MAIN STRUCTURE
+========================================= */
+
+.project-card {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: var(--project-card-width);
+
+    color: var(--project-card-text);
+    text-decoration: none;
+
+    position: relative;
+
+    transition: transform 0.3s ease;
+
+    cursor: pointer;
+
+}
+
+
+/* ========================================
+   PROJECT CARD — IMAGE
+========================================= */
+
+.project-card-image {
+
+    width: var(--project-image-width);
+    aspect-ratio: var(--project-image-ratio);
+
+    position: relative;
+    z-index: 2;
+
+    overflow: hidden;
+
+    border-radius: var(--project-card-radius);
+
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
+
+}
+
+.project-card-image img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+
+/* ========================================
+   PROJECT CARD — CONTENT PANEL
+========================================= */
+
+.project-card-content {
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-height: var(--project-card-height);
+
+    box-sizing: border-box;
+
+    margin-top: calc(-1 * var(--project-card-overlap));
+
+    padding: 52px 18px 18px;
+
+    background-color: var(--project-card-background);
+
+    color: var(--project-card-text);
+
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+
+}
+
+
+/* ========================================
+   PROJECT CARD — CATEGORY
+========================================= */
+
+.project-card-category {
+
+    margin: 0 0 12px;
+
+    font-size: 11px;
+    font-weight: 500;
+
+    letter-spacing: 0.5px;
+
+    text-align: left;
+
+}
+
+
+/* ========================================
+   PROJECT CARD — TITLE
+========================================= */
+
+.project-card-title {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 58px;
+
+    margin: 0 0 12px;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 23px;
+    font-weight: 400;
+
+    line-height: 1.25;
+
+    text-align: center;
+
+}
+
+
+/* ========================================
+   PROJECT CARD — DESCRIPTION
+========================================= */
+
+.project-card-description {
+
+    margin: 0 0 20px;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    text-align: left;
+
+}
+
+
+/* ========================================
+   PROJECT CARD — BOTTOM SECTION
+========================================= */
+
+.project-card-bottom {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-top: auto;
+    padding-top: 12px;
+
+    border-top: 1px solid rgba(89, 72, 63, 0.4);
+
+}
+
+.project-card-keywords {
+
+    font-size: 11px;
+    line-height: 1.4;
+
+}
+
+.project-card-arrow {
+
+    flex-shrink: 0;
+
+    font-size: 34px;
+    line-height: 1;
+
+}
+
+
+/* ========================================
+   PROJECT CARD — HOVER EFFECT
+========================================= */
+
+@media (hover: hover) {
+
+    .project-card:hover {
+
+        transform: scale(var(--project-card-hover-scale));
+
+        z-index: 3;
+
+    }
+
+}
+
+
+/* ========================================
+   PROJECT CARD — KEYBOARD ACCESSIBILITY
+========================================= */
+
+.project-card:focus-visible {
+
+    outline: 3px solid var(--color-accent);
+    outline-offset: 8px;
+
+}
+
+
+/* ========================================
+   PROJECT CARD — REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .project-card {
+
+        transition: none;
+
+    }
+
+    .project-card:hover {
+
+        transform: none;
+
+    }
+
+}

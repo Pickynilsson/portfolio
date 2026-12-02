@@ -1,0 +1,741 @@
+/* =========================================
+   THAIMAT I SVENSKA KÖKET
+========================================= */
+
+
+/* =========================================
+   1. MAIN & CONTAINER
+========================================= */
+
+.thaimat-main {
+    background-color: var(--color-page-background, #5373A4);
+    color: #FFFFFF;
+    padding: 55px 0 100px;
+}
+
+.thaimat-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+}
+
+.thaimat-main p {
+    font-family: "Avenir Light", Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin: 0 0 20px;
+}
+
+
+/* =========================================
+   2. HERO SECTION
+========================================= */
+
+.thaimat-hero {
+    text-align: center;
+}
+
+.thaimat-title {
+    font-family: "Anton", "Arial Black", sans-serif;
+    font-size: clamp(32px, 6vw, 76px);
+    font-weight: 400;
+    line-height: 1.25;
+    letter-spacing: 2px;
+
+    color: #FFC32D;
+
+    margin: 0 0 12px;
+}
+
+
+/* =========================================
+   3. ANIMATED IMAGE TEXT MASK
+========================================= */
+
+@supports (background-clip: text) or
+          (-webkit-background-clip: text) {
+
+    .thaimat-title {
+
+        background-image:
+            url("../assets/images/thaimat-title.png");
+
+        background-size: 150% auto;
+        background-position: 0% 50%;
+        background-repeat: no-repeat;
+
+        -webkit-background-clip: text;
+        background-clip: text;
+
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+
+        animation:
+            thaimat-title-motion
+            12s
+            ease-in-out
+            infinite
+            alternate;
+    }
+
+}
+
+@keyframes thaimat-title-motion {
+
+    from {
+        background-position: 0% 30%;
+    }
+
+    to {
+        background-position: 100% 70%;
+    }
+
+}
+
+
+/* Subtitle */
+
+.thaimat-main .thaimat-subtitle {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+
+/* Introduction */
+
+.thaimat-introduction {
+    max-width: 800px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+
+/* =========================================
+   4. HERO IMAGE
+========================================= */
+
+.thaimat-hero-image {
+    width: 100%;
+    max-width: 750px;
+    margin: 35px auto 0;
+}
+
+.thaimat-hero-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================
+   5. GRADIENT HEADINGS
+========================================= */
+
+.thaimat-gradient-heading {
+    display: inline-block;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    font-weight: 700;
+    font-style: italic;
+
+    line-height: 1.4;
+
+    color: #FFC32D;
+
+    margin: 0 0 16px;
+}
+
+@supports (background-clip: text) or
+          (-webkit-background-clip: text) {
+
+    .thaimat-gradient-heading {
+
+        background-image: linear-gradient(
+            90deg,
+            #FFE66D 0%,
+            #FFAA33 30%,
+            #FF7043 60%,
+            #B9F56A 100%
+        );
+
+        -webkit-background-clip: text;
+        background-clip: text;
+
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
+
+}
+
+
+/* =========================================
+   6. DESIGN & VISUAL STYLE
+========================================= */
+
+.thaimat-visual-style {
+    margin-top: 55px;
+}
+
+.thaimat-visual-style p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   7. PROJECT SHOWCASE — MAIN BLOCK
+========================================= */
+
+.thaimat-showcase {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    align-items: start;
+    gap: 45px;
+
+    background: linear-gradient(
+        145deg,
+        #6285B5,
+        #45658F
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+
+    padding: 40px;
+    margin-top: 45px;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.2);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+
+/* Main Block Hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .thaimat-showcase:hover {
+        transform: scale(1.035);
+
+        box-shadow:
+            0 14px 28px rgba(0, 0, 0, 0.3);
+    }
+
+}
+
+
+/* =========================================
+   8. SHOWCASE COLUMNS
+========================================= */
+
+.thaimat-flipbook,
+.thaimat-poster {
+    min-width: 0;
+    text-align: center;
+}
+
+.thaimat-showcase h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: 400;
+    font-style: italic;
+
+    color: #FFFFFF;
+
+    margin: 0 0 25px;
+}
+
+.thaimat-showcase p {
+    text-align: left;
+}
+
+
+/* =========================================
+   9. FLIPBOOK IMAGE & IMAGE TILT
+========================================= */
+
+.thaimat-flipbook-link {
+    display: block;
+
+    width: 100%;
+    max-width: 360px;
+
+    margin: 0 auto 30px;
+
+    perspective: 900px;
+
+    cursor: pointer;
+}
+
+.thaimat-flipbook-link img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.35);
+
+    transition: transform 0.2s ease;
+
+    transform-style: preserve-3d;
+}
+
+
+/* =========================================
+   10. FLIPBOOK BUTTON
+========================================= */
+
+.thaimat-main .thaimat-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-width: 200px;
+
+    background: linear-gradient(
+        135deg,
+        #FFF1BC,
+        #FFD16B
+    );
+
+    color: #354F76;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+
+    text-decoration: none;
+
+    padding: 12px 25px;
+    margin-top: 10px;
+
+    border-radius: 50px;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.thaimat-main .thaimat-button:hover {
+    background: #303E54;
+    color: #FFFFFF;
+    transform: scale(1.05);
+}
+
+
+/* =========================================
+   11. POSTER PREVIEW — PNG
+========================================= */
+
+.thaimat-poster-trigger {
+    display: block;
+    position: relative;
+
+    width: 100%;
+    max-width: 280px;
+
+    padding: 0;
+    margin: 0 auto;
+
+    background: transparent;
+    border: none;
+
+    border-radius: 6px;
+
+    cursor: zoom-in;
+
+    transition: transform 0.3s ease;
+}
+
+.thaimat-poster-trigger img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border-radius: 6px;
+
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .thaimat-poster-trigger:hover {
+        transform: scale(1.05);
+    }
+
+}
+
+
+/* Expand Icon */
+
+.thaimat-expand-icon {
+    position: absolute;
+
+    right: 12px;
+    bottom: 12px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    background: rgba(0, 0, 0, 0.65);
+    color: #FFFFFF;
+
+    border-radius: 6px;
+
+    transition: background-color 0.3s ease;
+}
+
+.thaimat-expand-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.thaimat-poster-trigger:hover .thaimat-expand-icon {
+    background-color: #303E54;
+}
+
+
+/* Expand Caption */
+
+.thaimat-main .thaimat-expand-caption {
+    font-size: 14px;
+    font-weight: 400;
+    font-style: italic;
+
+    text-align: center;
+
+    margin: 12px 0 25px;
+}
+
+
+/* =========================================
+   12. OUTCOME & REFLECTION
+========================================= */
+
+.thaimat-outcome {
+    margin-top: 65px;
+}
+
+.thaimat-outcome p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   13. IMAGE LIGHTBOX — ORIGINAL JPG
+========================================= */
+
+.image-lightbox {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+
+    border: none;
+
+    overflow: auto;
+    box-sizing: border-box;
+}
+
+.image-lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.image-lightbox::backdrop {
+    background-color: rgba(0, 0, 0, 0.88);
+}
+
+
+/* Lightbox Content */
+
+.lightbox-content {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 90vw;
+    max-height: 90vh;
+
+    margin: auto;
+    padding: 10px;
+
+    box-sizing: border-box;
+}
+
+
+/* Enlarged Poster */
+
+.lightbox-image {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 85vh;
+
+    object-fit: contain;
+
+    border-radius: 4px;
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.5);
+
+    animation:
+        lightbox-image-reveal
+        0.3s
+        ease-out
+        both;
+}
+
+@keyframes lightbox-image-reveal {
+
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* Close Button */
+
+.lightbox-close {
+    position: fixed;
+
+    top: 20px;
+    right: 25px;
+
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+
+    background: rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 36px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.lightbox-close:hover {
+    background-color: #FFFFFF;
+    color: #303E54;
+    transform: scale(1.1);
+}
+
+
+/* =========================================
+   14. KEYBOARD ACCESSIBILITY
+========================================= */
+
+.thaimat-flipbook-link:focus-visible,
+.thaimat-button:focus-visible,
+.thaimat-poster-trigger:focus-visible,
+.lightbox-close:focus-visible {
+
+    outline: 3px solid #00D646;
+    outline-offset: 5px;
+}
+
+
+/* =========================================
+   15. RESPONSIVE — TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .thaimat-main {
+        padding: 45px 0 80px;
+    }
+
+    .thaimat-container {
+        max-width: 900px;
+        padding: 0 30px;
+    }
+
+    .thaimat-gradient-heading {
+        font-size: 30px;
+    }
+
+    .thaimat-main p {
+        font-size: 16px;
+    }
+
+    .thaimat-showcase {
+        gap: 30px;
+        padding: 30px;
+    }
+
+    .thaimat-showcase h3 {
+        font-size: 22px;
+    }
+
+    .thaimat-poster-trigger {
+        max-width: 240px;
+    }
+
+}
+
+
+/* =========================================
+   16. RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .thaimat-main {
+        padding: 35px 0 60px;
+    }
+
+    .thaimat-container {
+        padding: 0 20px;
+    }
+
+    .thaimat-title {
+        font-size: clamp(30px, 8vw, 46px);
+        letter-spacing: 1px;
+    }
+
+    .thaimat-main .thaimat-subtitle {
+        font-size: 18px;
+    }
+
+    .thaimat-gradient-heading {
+        font-size: 26px;
+    }
+
+    .thaimat-hero-image {
+        margin-top: 25px;
+    }
+
+    .thaimat-visual-style {
+        margin-top: 35px;
+    }
+
+    .thaimat-showcase {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+
+        padding: 25px 20px;
+
+        margin-top: 30px;
+    }
+
+    .thaimat-showcase:hover {
+        transform: none;
+    }
+
+    .thaimat-flipbook-link {
+        max-width: 320px;
+    }
+
+    .thaimat-poster-trigger {
+        max-width: 240px;
+    }
+
+    .thaimat-outcome {
+        margin-top: 40px;
+    }
+
+    .lightbox-content {
+        max-width: 96vw;
+    }
+
+    .lightbox-close {
+        top: 12px;
+        right: 12px;
+    }
+
+}
+
+
+/* =========================================
+   17. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .thaimat-title,
+    .lightbox-image {
+        animation: none;
+    }
+
+    .thaimat-showcase,
+    .thaimat-button,
+    .thaimat-poster-trigger,
+    .thaimat-flipbook-link img,
+    .lightbox-close {
+        transition: none;
+    }
+
+    .thaimat-showcase:hover,
+    .thaimat-button:hover,
+    .thaimat-poster-trigger:hover,
+    .lightbox-close:hover {
+        transform: none;
+    }
+
+}

@@ -1,0 +1,425 @@
+/* =========================================
+   AI-HOLOASSISTENT PROJECT PAGE
+========================================= */
+
+
+/* =========================================
+   1. MAIN & CONTAINER
+========================================= */
+
+.holo-main {
+    background-color: var(--color-page-background, #5373A4);
+    color: #FFFFFF;
+    padding: 70px 0 100px;
+}
+
+.holo-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+}
+
+.holo-main p {
+    font-family: "Avenir Light", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.holo-main h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 1px;
+    margin: 0 0 18px;
+}
+
+
+/* =========================================
+   2. HERO SECTION
+========================================= */
+
+.holo-hero h1 {
+    font-family: "Lulo Clean", Arial, sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    line-height: 1.2;
+    color: #FFFFFF;
+
+    text-shadow: 3px 4px 5px rgba(0, 0, 0, 0.35);
+
+    margin: 0;
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.holo-hero .holo-subtitle {
+    font-size: 21px;
+    font-style: italic;
+    text-align: center;
+    margin: 12px 0 30px;
+}
+
+
+/* Hero Image */
+
+.holo-hero-image {
+    width: 100%;
+    margin: 0 auto;
+    perspective: 1200px;
+}
+
+.holo-hero-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 25px rgba(255, 255, 255, 0.35),
+        0 8px 20px rgba(0, 0, 0, 0.25);
+
+    transform-style: preserve-3d;
+    transform-origin: center;
+
+    transition: transform 0.3s ease-out;
+}
+
+
+/* =========================================
+   3. PROJECT OVERVIEW
+========================================= */
+
+.holo-overview {
+    margin-top: 40px;
+}
+
+.holo-overview .holo-project-category {
+    font-size: 19px;
+    font-style: italic;
+    margin: 0 0 4px;
+}
+
+.holo-overview .holo-intro {
+    font-size: 18px;
+    margin: 0 0 28px;
+}
+
+.holo-overview p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   4. RESEARCH & CONCEPT
+========================================= */
+
+.holo-research {
+    margin-top: 65px;
+}
+
+.holo-research p {
+    margin: 0;
+}
+
+
+/* =========================================
+   5. ACADEMIC PROJECT NOTE
+========================================= */
+
+.holo-documents {
+    margin-top: 60px;
+}
+
+.academic-note {
+    margin-bottom: 28px;
+    padding: 8px 20px;
+
+    border-left: 3px solid var(--color-accent, #00D646);
+}
+
+.academic-note h3 {
+    font-family: "Avenir Light", Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.academic-note p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* =========================================
+   6. PROJECT DOCUMENT PANEL
+========================================= */
+
+.holo-document-panel {
+    background-color: #FFFFFF;
+    color: #5373A4;
+
+    padding: 30px;
+
+    border: 1px solid var(--color-accent, #00D646);
+    border-radius: 24px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+.holo-document-panel h2 {
+    color: #5373A4;
+    margin-bottom: 28px;
+}
+
+
+/* Document Gallery */
+
+.holo-document-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+
+/* Individual Document Card */
+
+.holo-document-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+
+    min-width: 0;
+}
+
+.holo-document-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+
+    border-radius: 24px;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.45);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* Document Hover Animation */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .holo-document-card img:hover {
+        transform: translateY(-6px) scale(1.05);
+
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.45);
+    }
+
+}
+
+
+/* =========================================
+   7. PDF BUTTONS
+========================================= */
+
+.holo-main .document-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background-color: #5373A4;
+    color: #FFFFFF;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+
+    text-decoration: none;
+
+    padding: 12px 24px;
+    border-radius: 50px;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.holo-main .document-button span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.holo-main .document-button:hover {
+    background-color: #303E54;
+    transform: translateY(-2px);
+}
+
+.holo-main .document-button:focus-visible {
+    outline: 3px solid #00D646;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   8. OUTCOME & REFLECTION
+========================================= */
+
+.holo-outcome {
+    margin-top: 65px;
+}
+
+.holo-outcome p {
+    margin: 0 0 24px;
+}
+
+.holo-outcome p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   9. RESPONSIVE — TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .holo-main {
+        padding-top: 50px;
+        padding-bottom: 80px;
+    }
+
+    .holo-container {
+        max-width: 900px;
+        padding: 0 30px;
+    }
+
+    .holo-hero h1 {
+        font-size: 38px;
+        letter-spacing: 3px;
+    }
+
+    .holo-hero .holo-subtitle {
+        font-size: 19px;
+    }
+
+    .holo-document-panel {
+        padding: 24px;
+    }
+
+    .holo-document-gallery {
+        gap: 20px;
+    }
+
+}
+
+
+/* =========================================
+   10. RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .holo-main {
+        padding: 35px 0 60px;
+    }
+
+    .holo-container {
+        padding: 0 20px;
+    }
+
+    .holo-hero h1 {
+        font-size: clamp(20px, 5.5vw, 30px);
+        letter-spacing: 1.5px;
+    }
+
+    .holo-hero .holo-subtitle {
+        font-size: 16px;
+        margin-bottom: 24px;
+    }
+
+    .holo-hero-image img {
+        border-radius: 14px;
+    }
+
+    .holo-main h2 {
+        font-size: 24px;
+    }
+
+    .holo-main p {
+        font-size: 16px;
+    }
+
+    .holo-overview .holo-project-category {
+        font-size: 17px;
+    }
+
+    .holo-overview .holo-intro {
+        font-size: 16px;
+    }
+
+    .holo-overview,
+    .holo-research,
+    .holo-documents,
+    .holo-outcome {
+        margin-top: 40px;
+    }
+
+    .academic-note {
+        padding: 6px 14px;
+    }
+
+    .academic-note p {
+        font-size: 14px;
+    }
+
+    .holo-document-panel {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .holo-document-gallery {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .holo-document-card {
+        gap: 18px;
+    }
+
+    .holo-document-card img {
+        border-radius: 16px;
+    }
+
+    .holo-main .document-button {
+        font-size: 15px;
+        padding: 10px 20px;
+    }
+
+}
+
+
+/* =========================================
+   11. REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .holo-hero-image img,
+    .holo-document-card img,
+    .holo-main .document-button {
+        transition: none;
+        transform: none !important;
+    }
+
+}
